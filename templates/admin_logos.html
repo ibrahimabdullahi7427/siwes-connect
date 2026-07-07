@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Partner Logos — Admin{% endblock %}
+{% block content %}
+<div class="min-h-screen pt-24 pb-16 px-6 lg:px-10">
+  <div class="max-w-4xl mx-auto">
+    <div class="flex items-center justify-between mb-10">
+      <div>
+        <p class="text-lime/70 text-xs font-semibold tracking-widest uppercase mb-1">Super Admin</p>
+        <h1 class="font-serif font-black text-white text-3xl tracking-tight">Partner Logos</h1>
+        <p class="text-cream/40 text-sm mt-1">These appear on the landing page as trusted organisations</p>
+      </div>
+      <a href="{{ url_for('admin_dashboard') }}" class="btn-ghost text-sm px-5 py-2.5">← Dashboard</a>
+    </div>
+
+    <!-- Add logo form -->
+    <div class="p-8 rounded-2xl border border-lime/15 bg-emerald/8 mb-8">
+      <h2 class="font-serif font-bold text-white text-xl mb-6">Add New Partner Logo</h2>
+      <form method="POST" action="{{ url_for('admin_add_logo') }}" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-semibold text-cream/50 uppercase tracking-widest mb-2">Organisation Name</label>
+            {{ form.name(class="w-full bg-forest/80 border border-cream/10 rounded-xl px-4 py-3 text-sm text-white placeholder-cream/25 focus:outline-none focus:border-lime/50 focus:ring-1 focus:ring-lime/30 transition-colors", placeholder="e.g. Flutterwave") }}
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-cream/50 uppercase tracking-widest mb-2">Logo URL</label>
+            {{ form.logo_url(class="w-full bg-forest/80 border border-cream/10 rounded-xl px-4 py-3 text-sm text-white placeholder-cream/25 focus:outline-none focus:border-lime/50 focus:ring-1 focus:ring-lime/30 transition-colors", placeholder="https://...") }}
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-cream/50 uppercase tracking-widest mb-2">Website (optional)</label>
+            {{ form.website(class="w-full bg-forest/80 border border-cream/10 rounded-xl px-4 py-3 text-sm text-white placeholder-cream/25 focus:outline-none focus:border-lime/50 focus:ring-1 focus:ring-lime/30 transition-colors", placeholder="https://...") }}
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-cream/50 uppercase tracking-widest mb-2">Display Order</label>
+            {{ form.order(class="w-full bg-forest/80 border border-cream/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-lime/50 transition-colors") }}
+          </div>
+        </div>
+        <button type="submit" class="btn-primary px-8 py-3">Add Partner</button>
+      </form>
+    </div>
+
+    <!-- Existing logos -->
+    <h2 class="font-serif font-bold text-white text-xl mb-4">Current Partners ({{ logos|length }})</h2>
+    {% if logos %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {% for logo in logos %}
+      <div class="flex items-center gap-4 p-5 rounded-2xl border border-lime/10 bg-emerald/5 hover:border-lime/20 transition-all group">
+        <div class="w-14 h-14 rounded-xl border border-cream/10 bg-white/5 flex items-center justify-center shrink-0 overflow-hidden">
+          {% if logo.logo_url %}
+          <img src="{{ logo.logo_url }}" alt="{{ logo.name }}" class="w-full h-full object-contain p-1"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <span class="font-bold text-lime text-lg hidden">{{ logo.name[0] }}</span>
+          {% else %}
+          <span class="font-bold text-lime text-lg">{{ logo.name[0] }}</span>
+          {% endif %}
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-white text-sm font-semibold">{{ logo.name }}</p>
+          {% if logo.website %}
+          <p class="text-cream/35 text-xs truncate">{{ logo.website }}</p>
+          {% endif %}
+          <p class="text-cream/25 text-xs">Order: {{ logo.order }}</p>
+        </div>
+        <div class="flex flex-col gap-2 shrink-0">
+          <form method="POST" action="{{ url_for('admin_toggle_logo', logo_id=logo.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <button class="text-xs px-3 py-1.5 rounded-lg border w-full
+              {{ 'bg-lime/15 border-lime/30 text-lime' if logo.is_active else 'border-cream/10 text-cream/30' }}">
+              {{ 'Active' if logo.is_active else 'Hidden' }}
+            </button>
+          </form>
+          <form method="POST" action="{{ url_for('admin_delete_logo', logo_id=logo.id) }}"
+                onsubmit="return confirm('Remove this logo?')">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <button class="text-xs px-3 py-1.5 rounded-lg border border-red-400/20 text-red-400 w-full hover:bg-red-400/10">
+              Remove
+            </button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-16 border border-lime/10 rounded-2xl bg-emerald/5">
+      <div class="text-4xl mb-3">🏢</div>
+      <p class="text-cream/40 text-sm">No partner logos added yet</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Get Started — SIWESConnect{% endblock %}
+{% block content %}
+<section class="min-h-screen flex items-center justify-center px-6 py-28 relative overflow-hidden">
+  <div class="mesh-bg absolute inset-0 pointer-events-none opacity-60"></div>
+  <div class="relative z-10 w-full max-w-lg">
+    <div class="text-center mb-10">
+      <div class="inline-flex items-center gap-2 bg-lime/10 border border-lime/25 text-lime text-xs font-semibold tracking-widest uppercase rounded-full px-4 py-1.5 mb-6">
+        <span class="blink-dot w-1.5 h-1.5 bg-lime rounded-full"></span>Free to join
+      </div>
+      <h1 class="font-serif font-black text-white text-4xl tracking-tight mb-2">Create your account</h1>
+      <p class="text-cream/50 text-sm">Find your perfect SIWES placement in minutes</p>
+    </div>
+    <div class="bg-emerald/10 border border-lime/10 rounded-2xl p-8">
+      <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="space-y-5">
+          <div>
+            <label class="block text-xs font-semibold text-cream/60 uppercase tracking-widest mb-2">{{ form.email.label.text }}</label>
+            {{ form.email(class="w-full bg-forest/80 border border-cream/10 rounded-xl px-4 py-3 text-sm text-white placeholder-cream/25 focus:outline-none focus:border-lime/50 focus:ring-1 focus:ring-lime/30 transition-colors", placeholder="you@university.edu.ng") }}
+            {% for e in form.email.errors %}<p class="text-red-400 text-xs mt-1">{{ e }}</p>{% endfor %}
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-cream/60 uppercase tracking-widest mb-2">{{ form.password.label.text }}</label>
+            {{ form.password(class="w-full bg-forest/80 border border-cream/10 rounded-xl px-4 py-3 text-sm text-white placeholder-cream/25 focus:outline-none focus:border-lime/50 focus:ring-1 focus:ring-lime/30 transition-colors", placeholder="Min. 8 characters") }}
+            {% for e in form.password.errors %}<p class="text-red-400 text-xs mt-1">{{ e }}</p>{% endfor %}
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-cream/60 uppercase tracking-widest mb-2">{{ form.confirm.label.text }}</label>
+            {{ form.confirm(class="w-full bg-forest/80 border border-cream/10 rounded-xl px-4 py-3 text-sm text-white placeholder-cream/25 focus:outline-none focus:border-lime/50 focus:ring-1 focus:ring-lime/30 transition-colors", placeholder="Repeat password") }}
+            {% for e in form.confirm.errors %}<p class="text-red-400 text-xs mt-1">{{ e }}</p>{% endfor %}
+          </div>
+          <button type="submit" class="btn-primary w-full py-3.5 text-base mt-2">Create Free Account</button>
+        </div>
+      </form>
+      <p class="text-center text-xs text-cream/40 mt-6">Already have an account? <a href="{{ url_for('login') }}" class="text-lime hover:underline ml-1">Sign in</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

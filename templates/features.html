@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Features — SIWESConnect{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="relative pt-36 pb-20 px-8 text-center overflow-hidden">
+  <div class="mesh-bg absolute inset-0 pointer-events-none opacity-50"></div>
+  <div class="grid-overlay absolute inset-0 pointer-events-none"></div>
+  <div class="relative z-10 max-w-3xl mx-auto">
+    <div class="fade-up inline-flex items-center gap-2 bg-lime/10 border border-lime/25 text-lime text-xs font-semibold tracking-widest uppercase rounded-full px-4 py-1.5 mb-6">
+      <span class="blink-dot w-1.5 h-1.5 bg-lime rounded-full"></span>
+      Built for Computer Science Nigerian Students
+    </div>
+    <h1 class="fade-up delay-100 font-serif font-black text-white leading-tight tracking-tight mb-4" style="font-size:clamp(38px,6vw,72px)">
+      Everything in<br><span class="text-lime">one platform</span>
+    </h1>
+    <p class="fade-up delay-200 text-cream/55 font-light leading-relaxed mx-auto" style="max-width:520px;font-size:clamp(15px,2vw,18px)">
+      An intelligent platform that connects Computer Science students with verified SIWES organisations through AI-powered recommendations.
+    </p>
+  </div>
+</section>
+
+<!-- MAIN FEATURES GRID -->
+<section class="px-8 py-20">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Big feature -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+      <div class="lg:col-span-2 p-10 rounded-3xl border border-lime/15 bg-gradient-to-br from-emerald/20 to-forest/80 relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-64 h-64 rounded-full bg-lime/10 blur-3xl pointer-events-none"></div>
+        <div class="text-4xl mb-4">🤖</div>
+        <h3 class="font-serif font-black text-white text-3xl mb-3 tracking-tight">AI-Powered Matching Engine</h3>
+        <p class="text-cream/55 leading-relaxed max-w-2xl">Our recommendation engine uses a two-stage content-based filtering approach. It first filters organisations that accept Computer Science students, then applies TF-IDF vectorization and cosine similarity to recommend organisations based on your skills, preferred industry, and profile information.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          {% for tag in ["✓ TF-IDF Matching", "✓ Cosine Similarity", "✓ Computer Science Focused", "✓ Bias-free ranking"] %}
+          <span class="text-xs font-semibold text-lime bg-lime/10 border border-lime/20 rounded-full px-3 py-1">{{ tag }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-col features -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+      {% set features = [
+        ("🤖", "AI Recommendations", "Receive personalised organisation recommendations based on your profile and technical skills."),
+        ("✅", "Verified Organisations", "Browse verified organisations that accept Computer Science students for SIWES."),
+        ("📄", "Skill Gap Analysis", "Discover skills that can improve your chances of matching with more organisations."),
+        ("🏢 ", "Organisation Profiles", "View organisation descriptions, industry sectors, required technologies, and official websites before applying."),
+        ("⚡", "Fast Recommendations", "Recommendations are generated instantly whenever you update your profile."),
+      ] %}
+      {% for icon, title, desc in features %}
+      <div class="p-8 rounded-2xl border border-lime/10 bg-emerald/5 hover:border-lime/30 hover:-translate-y-1 transition-all duration-300 group">
+        <div class="w-12 h-12 rounded-xl bg-lime/10 flex items-center justify-center text-2xl mb-5 group-hover:bg-lime/20 transition-colors">{{ icon }}</div>
+        <h3 class="font-serif font-bold text-white text-lg mb-2">{{ title }}</h3>
+        <p class="text-cream/50 text-sm leading-relaxed">{{ desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    
+
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="px-8 py-16 bg-black/15">
+  <div class="max-w-4xl mx-auto">
+    <p class="text-lime text-xs font-semibold tracking-[3px] uppercase mb-3 text-center">Why Switch</p>
+    <h2 class="font-serif font-bold text-white text-4xl tracking-tight mb-12 text-center">SIWESConnect vs the old way</h2>
+
+    <div class="rounded-2xl border border-lime/10 overflow-hidden">
+      <div class="grid grid-cols-3 bg-emerald/20 px-6 py-4 text-xs font-semibold uppercase tracking-widest text-cream/50">
+        <span></span>
+        <span class="text-center text-lime">SIWESConnect</span>
+        <span class="text-center">Old way</span>
+      </div>
+      {% set rows = [
+        ("Organisations discovery",   "AI-matched in seconds",     "manual searching & referrals"),
+        ("Verified organisations",         "YES",                  "Random, unverified"),
+        ("Skill based matching",      " TF-IDF + Cosine Similarity",       "NONE"),
+        ("Profile-based matching",    " YES",        " NO"),
+        ("Skill Gap Analysis",             "YES",        " NO"),
+      ] %}
+      {% for label, ours, theirs in rows %}
+      <div class="grid grid-cols-3 px-6 py-4 border-t border-lime/10 hover:bg-emerald/5 transition-colors">
+        <span class="text-sm text-cream/70 font-medium self-center">{{ label }}</span>
+        <span class="text-sm text-lime text-center self-center">✓ {{ ours }}</span>
+        <span class="text-sm text-cream/35 text-center self-center">✗ {{ theirs }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="px-8 py-24 text-center">
+  <div class="max-w-xl mx-auto rounded-3xl border border-lime/20 bg-gradient-to-br from-emerald/40 to-lime/5 px-10 py-16">
+    <h2 class="font-serif font-black text-white text-3xl mb-4 tracking-tight">Try every feature free</h2>
+    <p class="text-cream/50 text-sm mb-8 leading-relaxed">No credit card. No hidden fees. Just your perfect placement.</p>
+    <a href="{{ url_for('register') }}" class="btn-primary px-8 py-3.5 text-base">Get Started Free</a>
+  </div>
+</section>
+
+{% endblock %}

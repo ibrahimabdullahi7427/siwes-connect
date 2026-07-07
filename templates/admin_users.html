@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Manage Users — Admin{% endblock %}
+{% block content %}
+<div class="min-h-screen pt-24 pb-16 px-6 lg:px-10">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex items-center justify-between mb-10">
+      <div>
+        <p class="text-lime/70 text-xs font-semibold tracking-widest uppercase mb-1">Super Admin</p>
+        <h1 class="font-serif font-black text-white text-3xl tracking-tight">Manage Users</h1>
+      </div>
+      <a href="{{ url_for('admin_dashboard') }}" class="btn-ghost text-sm px-5 py-2.5">← Dashboard</a>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="flex gap-2 mb-6 flex-wrap">
+      {% for tab, val in [('All', ''), ('Students', 'student'), ('Companies', 'company')] %}
+      <a href="{{ url_for('admin_users', role=val) }}"
+         class="text-xs font-semibold px-4 py-2 rounded-full border transition-all
+         {{ 'bg-lime/15 border-lime/40 text-lime' if role_filter==val else 'border-cream/10 text-cream/40 hover:border-cream/25 hover:text-cream/70' }}">
+        {{ tab }}
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="space-y-3">
+      {% for u in users %}
+      <div class="flex flex-wrap items-center gap-4 p-5 rounded-2xl border border-lime/10 bg-emerald/5 hover:border-lime/20 transition-all">
+        <div class="w-10 h-10 rounded-xl bg-lime/15 flex items-center justify-center font-serif font-bold text-lime text-sm shrink-0">
+          {{ u.email[0].upper() }}
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-white text-sm font-medium">{{ u.email }}</p>
+          <p class="text-cream/35 text-xs">Joined {{ u.created_at.strftime('%b %d, %Y') }}
+            {% if u.role == 'student' and u.student_profile %}
+              · {{ u.student_profile.university or 'University not set' }}
+              · {{ u.student_profile.department or 'Dept not set' }}
+            {% elif u.role == 'company' and u.company_profile %}
+              · {{ u.company_profile.name or 'Name not set' }}
+            {% endif %}
+          </p>
+        </div>
+        <span class="text-xs px-2.5 py-1 rounded-full
+          {{ 'bg-lime/10 text-lime border border-lime/20' if u.role=='student' else 'bg-blue-400/10 text-blue-400 border border-blue-400/20' }}">
+          {{ u.role }}
+        </span>
+        {% if u.role == 'company' and u.company_profile %}
+        <form method="POST" action="{{ url_for('admin_verify_company', company_id=u.company_profile.id) }}">
+          <button class="text-xs px-3 py-1.5 rounded-lg border transition-colors
+            {{ 'bg-lime/15 border-lime/30 text-lime hover:bg-lime/25' if u.company_profile.verified else 'border-cream/15 text-cream/40 hover:border-lime/30 hover:text-lime' }}">
+            {{ '✓ Verified' if u.company_profile.verified else 'Verify' }}
+          </button>
+        </form>
+        {% endif %}
+        <form method="POST" action="{{ url_for('admin_delete_user', user_id=u.id) }}"
+              onsubmit="return confirm('Delete this user? This cannot be undone.')">
+          <button class="text-xs px-3 py-1.5 rounded-lg border border-red-400/20 text-red-400 hover:bg-red-400/10 transition-colors">
+            Delete
+          </button>
+        </form>
+      </div>
+      {% else %}
+      <div class="text-center py-20 border border-lime/10 rounded-2xl bg-emerald/5">
+        <p class="text-cream/30 text-sm">No users found</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

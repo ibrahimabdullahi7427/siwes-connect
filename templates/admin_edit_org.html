@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Edit Organisation — Admin{% endblock %}
+{% block content %}
+<div class="min-h-screen pt-24 pb-16 px-6 lg:px-10">
+  <div class="max-w-3xl mx-auto">
+    <div class="flex items-center justify-between mb-10">
+      <div>
+        <p class="text-lime/70 text-xs font-semibold tracking-widest uppercase mb-1">Super Admin</p>
+        <h1 class="font-serif font-black text-white text-3xl tracking-tight">Edit Organisation</h1>
+      </div>
+      <a href="{{ url_for('admin_organisations') }}" class="btn-ghost text-sm px-5 py-2.5">← Back</a>
+    </div>
+
+    <form method="POST" novalidate class="space-y-5">
+      {{ form.hidden_tag() }}
+
+      <div class="p-8 rounded-2xl border border-lime/10 bg-emerald/5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-cream/50 uppercase tracking-widest mb-2">Organisation Name *</label>
+          {{ form.name(class="w-full bg-forest/80 border border-cream/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-lime/50 focus:ring-1 focus:ring-lime/30 transition-colors") }}
+          {% for e in form.name.errors %}<p class="text-red-400 text-xs mt-1">{{ e }}</p>{% endfor %}
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-cream/50 uppercase tracking-widest mb-2">Description *</label>
+          {{ form.description(class="w-full bg-forest/80 border border-cream/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-lime/50 focus:ring-1 focus:ring-lime/30 transition-colors h-28 resize-none") }}
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-cream/50 uppercase tracking-widest mb-2">
+            Accepted Courses * <span class="text-cream/30 normal-case font-normal">(comma-separated)</span>
+          </label>
+          {{ form.accepted_courses(class="w-full bg-forest/80 border border-cream/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-lime/50 focus:ring-1 focus:ring-lime/30 transition-colors") }}
+          <p class="text-cream/30 text-xs mt-1">Must include "Computer Science" to appear in CS student recommendations</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-cream/50 uppercase tracking-widest mb-2">Sector *</label>
+            {{ form.sector(class="w-full bg-forest/80 border border-cream/10 rounded-xl px-4 py-3 text-sm text-cream/70 focus:outline-none focus:border-lime/50 transition-colors") }}
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-cream/50 uppercase tracking-widest mb-2">Website</label>
+            {{ form.website(class="w-full bg-forest/80 border border-cream/10 rounded-xl px-4 py-3 text-sm text-white placeholder-cream/25 focus:outline-none focus:border-lime/50 focus:ring-1 focus:ring-lime/30 transition-colors") }}
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-cream/50 uppercase tracking-widest mb-2">
+            Keywords <span class="text-cream/30 normal-case font-normal">(space-separated · used by the AI engine)</span>
+          </label>
+          {{ form.keywords(class="w-full bg-forest/80 border border-cream/10 rounded-xl px-4 py-3 text-sm text-white placeholder-cream/25 focus:outline-none focus:border-lime/50 focus:ring-1 focus:ring-lime/30 transition-colors") }}
+        </div>
+      </div>
+
+      <!-- Danger zone -->
+      <div class="p-5 rounded-2xl border border-red-400/15 bg-red-400/5 flex items-center justify-between flex-wrap gap-4">
+        <div>
+          <p class="text-red-400 text-sm font-semibold">Delete this organisation</p>
+          <p class="text-cream/30 text-xs">This cannot be undone.</p>
+        </div>
+        <form method="POST" action="{{ url_for('admin_delete_org', org_id=org.id) }}"
+              onsubmit="return confirm('Permanently delete {{ org.name }}?')">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+          <button class="text-sm px-5 py-2.5 rounded-xl border border-red-400/30 text-red-400 hover:bg-red-400/10 transition-colors">
+            Delete Organisation
+          </button>
+        </form>
+      </div>
+
+      <div class="flex justify-end gap-3">
+        <a href="{{ url_for('admin_organisations') }}" class="btn-ghost px-6 py-3">Cancel</a>
+        <button type="submit" class="btn-primary px-8 py-3">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

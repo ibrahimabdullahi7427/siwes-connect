@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}How It Works — SIWESConnect{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="relative pt-36 pb-20 px-8 text-center overflow-hidden">
+  <div class="mesh-bg absolute inset-0 pointer-events-none opacity-50"></div>
+  <div class="grid-overlay absolute inset-0 pointer-events-none"></div>
+  <div class="relative z-10 max-w-3xl mx-auto">
+    <div class="fade-up inline-flex items-center gap-2 bg-lime/10 border border-lime/25 text-lime text-xs font-semibold tracking-widest uppercase rounded-full px-4 py-1.5 mb-6">
+      <span class="blink-dot w-1.5 h-1.5 bg-lime rounded-full"></span>
+      Simple & Transparent
+    </div>
+    <h1 class="fade-up delay-100 font-serif font-black text-white leading-tight tracking-tight mb-4" style="font-size:clamp(38px,6vw,72px)">
+      How SIWESConnect Works
+    </h1>
+    <p class="fade-up delay-200 text-cream/55 font-light leading-relaxed mx-auto" style="max-width:520px;font-size:clamp(15px,2vw,18px)">
+      From sign-up to AI-powered SIWES matching — designed for Computer Science students in Nigeria.
+    </p>
+  </div>
+</section>
+
+<!-- STEPS — students -->
+<section class="px-8 py-20 max-w-5xl mx-auto">
+  <p class="text-lime text-xs font-semibold tracking-[3px] uppercase mb-3">For Students</p>
+  <h2 class="font-serif font-bold text-white text-4xl tracking-tight mb-16">Your journey to placement</h2>
+
+  <div class="space-y-6">
+    {% set student_steps = [
+      ("01", "🎓", "Create Your Free Account", "Sign up with your email. Input department, level, and state of preference. "),
+      ("02", "📝", "Complete Your Profile", "Add your skills and preferred industry. The more complete your profile, the better your matches."),
+      ("03", "🤖", "Get AI-Powered Matches", "Our recommendation engine scans lists of verified organisations and ranks the best fits for your specific profile."),
+      ("04", "📨", "View Skill Gap Analysis", "Each recommendation highlights skills you may need to develop, helping you understand why an organisation was recommended and how to improve your profile."),
+    ] %}
+
+    {% for num, icon, title, desc in student_steps %}
+    <div class="group flex gap-6 items-start p-8 rounded-2xl border border-lime/10 bg-emerald/5 hover:bg-emerald/15 hover:border-lime/25 transition-all duration-300">
+      <div class="shrink-0 w-14 h-14 rounded-xl bg-lime/10 flex items-center justify-center font-serif font-black text-lime text-lg">{{ num }}</div>
+      <div>
+        <div class="text-2xl mb-2">{{ icon }}</div>
+        <h3 class="font-serif font-bold text-white text-xl mb-2">{{ title }}</h3>
+        <p class="text-cream/50 text-sm leading-relaxed">{{ desc }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="mx-8 border-t border-lime/10"></div>
+
+
+
+<!-- CTA -->
+<section class="px-8 pb-24 text-center">
+  <div class="max-w-xl mx-auto rounded-3xl border border-lime/20 bg-gradient-to-br from-emerald/40 to-lime/5 px-10 py-16">
+    <h2 class="font-serif font-black text-white text-3xl mb-4 tracking-tight">Ready to get started?</h2>
+    <p class="text-cream/50 text-sm mb-8 leading-relaxed">Join SIWESConnect and discover verified organisations that match your Computer Science skills through AI-powered recommendations.</p>
+    <a href="{{ url_for('register') }}" class="btn-primary px-8 py-3.5 text-base">Create Free Account</a>
+  </div>
+</section>
+
+{% endblock %}

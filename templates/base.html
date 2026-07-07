@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}SIWESConnect{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+   tailwind.config = {
+  theme: {
+    extend: {
+      colors:{
+        forest:'#0f172a',      // navy background
+        emerald:'#1e293b',     // cards
+        lime:'#3b82f6',        // blue accent
+        sage:'#60a5fa',        // light blue
+        cream:'#f8fafc'        // white text
+      },
+    
+      fontFamily: {
+        serif: ['"Space Grotesk"', 'sans-serif'],
+        sans: ['"Manrope"', 'sans-serif']
+      }
+    }
+  }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}"/>
+  {% block head %}{% endblock %}
+</head>
+<body class="bg-forest text-cream font-sans antialiased overflow-x-hidden">
+
+<!-- FLASH MESSAGES -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="fixed top-20 right-4 z-[200] space-y-2 max-w-sm w-full">
+    {% for cat, msg in messages %}
+    <div class="flex items-start gap-3 px-4 py-3 rounded-xl border text-sm font-medium shadow-lg
+      {% if cat == 'success' %}bg-lime/15 border-lime/30 text-lime
+      {% elif cat == 'error' %}bg-red-500/15 border-red-500/30 text-red-400
+      {% else %}bg-cream/10 border-cream/20 text-cream/80{% endif %}">
+      <span>{{ '✓' if cat=='success' else ('✗' if cat=='error' else 'ℹ') }}</span>
+      <span>{{ msg }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-8 py-5 transition-all duration-300 border-b border-lime/5 backdrop-blur-lg bg-forest/70">
+  <a href="{{ url_for('index') }}" class="font-serif text-xl font-black text-white tracking-tight">
+    SIWES<span class="text-lime">Connect</span>
+  </a>
+  <div class="hidden md:flex items-center gap-7">
+    <a href="{{ url_for('how_it_works') }}"  class="text-sm font-medium text-cream/60 hover:text-white transition-colors">How it works</a>
+    <a href="{{ url_for('features') }}"      class="text-sm font-medium text-cream/60 hover:text-white transition-colors">Features</a>
+    {% if current_user.is_authenticated %}
+      {% if current_user.role == 'supervisor' %}
+      {% elif current_user.role == 'company' %}
+      {% else %}
+      <a href="{{ url_for('dashboard') }}" class="text-sm font-medium text-cream/80 hover:text-white transition-colors">Dashboard</a>
+      {% endif %}
+      <a href="{{ url_for('logout') }}" class="btn-ghost text-sm px-4 py-2">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}"    class="text-sm font-medium text-cream/80 hover:text-white transition-colors">Login</a>
+      <a href="{{ url_for('register') }}" class="btn-primary">Get Started</a>
+    {% endif %}
+  </div>
+  <button id="menu-toggle" class="md:hidden text-cream/80 focus:outline-none">
+    <svg id="icon-open"  class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+</nav>
+
+<div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-forest/95 backdrop-blur-xl flex flex-col items-center justify-center gap-7 pt-20">
+  <a href="{{ url_for('how_it_works') }}"  class="mobile-link text-2xl font-serif font-bold text-white">How it works</a>
+  <a href="{{ url_for('features') }}"      class="mobile-link text-2xl font-serif font-bold text-white">Features</a>
+  {% if current_user.is_authenticated %}
+    <a href="{{ url_for('dashboard') }}"   class="mobile-link text-2xl font-serif font-bold text-white">Dashboard</a>
+    <a href="{{ url_for('logout') }}"      class="mobile-link text-xl font-serif text-cream/60">Logout</a>
+  {% else %}
+    <a href="{{ url_for('login') }}"    class="mobile-link text-2xl font-serif font-bold text-white">Login</a>
+    <a href="{{ url_for('register') }}" class="btn-primary text-lg px-8 py-3 mt-4">Get Started</a>
+  {% endif %}
+</div>
+
+<main>{% block content %}{% endblock %}</main>
+
+<footer class="border-t border-cream/10 px-8 py-10 flex flex-wrap items-center justify-between gap-6">
+  <a href="{{ url_for('index') }}" class="font-serif text-lg font-black text-white">SIWES<span class="text-lime">Connect</span></a>
+  <p class="text-sm text-cream/40">© 2026 SIWESConnect. All rights reserved.</p>
+  <div class="flex gap-6">
+    <a href="#" class="text-sm text-cream/40 hover:text-lime transition-colors">Privacy</a>
+    <a href="#" class="text-sm text-cream/40 hover:text-lime transition-colors">Terms</a>
+    <a href="#" class="text-sm text-cream/40 hover:text-lime transition-colors">Support</a>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>
+  // Auto-dismiss flash messages
+  setTimeout(() => {
+    document.querySelectorAll('[class*="bg-lime/15"], [class*="bg-red-500/15"], [class*="bg-cream/10"]')
+      .forEach(el => el.style.opacity === '' && (el.style.transition='opacity 0.5s', el.style.opacity='0'));
+  }, 4000);
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

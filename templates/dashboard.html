@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SIWESConnect{% endblock %}
+{% block content %}
+<div class="min-h-screen pt-24 pb-16 px-6 lg:px-10">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+      <div>
+        <p class="text-lime text-xs font-semibold tracking-widest uppercase mb-1">Welcome back</p>
+        <h1 class="font-serif font-black text-white text-3xl tracking-tight">
+          {{ profile.full_name if profile and profile.first_name else current_user.email.split('@')[0] }}
+        </h1>
+        {% if profile and profile.department %}
+        <p class="text-cream/40 text-sm mt-1">{{ profile.department }} · {{ profile.university or 'University not set' }}</p>
+        {% endif %}
+      </div>
+      <a href="{{ url_for('profile') }}" class="btn-ghost text-sm px-5 py-2.5">Edit Profile →</a>
+    </div>
+
+    <!-- Profile completion warning -->
+    {% set pct = profile.completion_pct if profile else 0 %}
+    {% if pct < 60 %}
+    <div class="mb-8 p-5 rounded-2xl border border-yellow-400/20 bg-yellow-400/5 flex items-start gap-3">
+      <span class="text-yellow-400 text-xl shrink-0">⚠️</span>
+      <div>
+        <p class="text-yellow-400 text-sm font-semibold">Your profile is {{ pct }}% complete</p>
+        <p class="text-cream/50 text-xs mt-0.5">Complete your profile to get accurate AI recommendations. Add your skills, department, and preferences.</p>
+        <a href="{{ url_for('profile') }}" class="btn-primary text-xs px-4 py-2 mt-3 inline-block">Complete Profile</a>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Dashboard Statistics -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+
+  <!-- AI Matches -->
+  <div class="p-6 rounded-2xl border border-lime/10 bg-emerald/5 hover:border-lime/30 transition">
+    <div class="text-2xl mb-3">🎯</div>
+    <div class="font-serif font-black text-white text-3xl mb-1">
+      {{ recommendations|length }}
+    </div>
+    <div class="text-cream/45 text-xs font-semibold uppercase tracking-widest">
+      AI Matches
+    </div>
+    <p class="text-cream/35 text-xs mt-2">
+      Organisations recommended for you.
+    </p>
+  </div>
+
+  <!-- Verified Organisations -->
+  <div class="p-6 rounded-2xl border border-lime/10 bg-emerald/5 hover:border-lime/30 transition">
+    <div class="text-2xl mb-3">🏢</div>
+    <div class="font-serif font-black text-white text-3xl mb-1">
+      32
+    </div>
+    <div class="text-cream/45 text-xs font-semibold uppercase tracking-widest">
+      Verified Organisations
+    </div>
+    <p class="text-cream/35 text-xs mt-2">
+      Computer Science SIWES opportunities.
+    </p>
+  </div>
+
+  <!-- Profile Completeness -->
+  <div class="p-6 rounded-2xl border border-lime/10 bg-emerald/5 hover:border-lime/30 transition">
+    <div class="text-2xl mb-3">📊</div>
+    <div class="font-serif font-black text-white text-3xl mb-1">
+      {{ pct }}%
+    </div>
+    <div class="text-cream/45 text-xs font-semibold uppercase tracking-widest">
+      Profile Completeness
+    </div>
+    <p class="text-cream/35 text-xs mt-2">
+      Complete your profile for better recommendations.
+    </p>
+  </div>
+
+</div>
+    <!-- AI Recommendations -->
+    <div class="mb-10">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="font-serif font-bold text-white text-2xl">🤖 AI-Powered Recommendations</h2>
+          <p class="text-cream/40 text-xs mt-1">Top 5 verified organisations recommended based on your skills, interests, and profile.</p>
+        </div>
+      </div>
+
+      {% if recommendations %}
+      <div class="space-y-4">
+        {% for rec in recommendations %}
+        <div class="p-6 rounded-2xl border {{ 'border-lime/30 bg-emerald/10' if loop.index == 1 else 'border-lime/10 bg-emerald/5' }} hover:border-lime/30 transition-all">
+          <div class="flex flex-wrap items-start gap-4">
+
+            <!-- Rank badge -->
+            <div class="shrink-0 w-10 h-10 rounded-xl {{ 'bg-lime/25 text-lime' if loop.index == 1 else 'bg-lime/10 text-lime/70' }} flex items-center justify-center font-serif font-black text-lg">
+              {{ loop.index }}
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-3 mb-1">
+                <h3 class="font-serif font-bold text-white text-lg">{{ rec.name }}</h3>
+                <span class="text-xs bg-lime/10 border border-lime/20 text-lime/80 rounded-full px-2 py-0.5">{{ rec.sector }}</span>
+                {% if loop.index == 1 %}
+                <span class="text-xs bg-lime/20 border border-lime/30 text-lime rounded-full px-2 py-0.5">⭐ Best Match</span>
+                {% endif %}
+              </div>
+              <p class="text-cream/50 text-sm leading-relaxed mb-3">{{ rec.description[:180] }}{% if rec.description|length > 180 %}…{% endif %}</p>
+
+              {% if rec.missing_skills %}
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-cream/35 text-xs">Recommended Skills:</span>
+                {% for skill in rec.missing_skills %}
+                <span class="text-xs bg-yellow-400/10 border border-yellow-400/20 text-yellow-400 rounded-full px-2 py-0.5">{{ skill }}</span>
+                {% endfor %}
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- Score + Actions -->
+            <div class="shrink-0 flex flex-col items-end gap-3">
+              <div class="text-right">
+                <div class="font-serif font-black text-2xl {{ 'text-lime' if rec.score_pct >= 50 else 'text-yellow-400' }}">
+                  {{ rec.score_pct }}%
+                </div>
+                <div class="text-cream/30 text-xs">match score</div>
+              </div>
+              <!-- Score bar -->
+              <div class="w-24 bg-forest rounded-full h-1.5">
+                 <div class="{{ 'bg-lime' if rec.score_pct >= 50 else 'bg-yellow-400' }} rounded-full h-1.5 transition-all"
+                   style="width: {{ rec.score_pct }}%;" ></div>
+              </div>
+              <a href="{{ rec.website }}" target="_blank" rel="noopener"
+                 class="btn-ghost text-xs px-3 py-1.5">🌐 Visit Website ↗</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <p class="text-cream/25 text-xs mt-4 text-center">
+        Recommendations are generated using an AI-powered content-based recommendation engine that analyses your profile and matches it with verified SIWES organisations.
+      </p>
+
+      {% else %}
+      <div class="text-center py-20 border border-lime/10 rounded-2xl bg-emerald/5">
+        <div class="text-5xl mb-4">🎯</div>
+        <h3 class="font-serif font-bold text-white text-xl mb-2">No recommendations yet</h3>
+        <p class="text-cream/40 text-sm mb-6">Complete your profile — add your skills, department and preferences to get AI-matched recommendations.</p>
+        <a href="{{ url_for('profile') }}" class="btn-primary px-8 py-3">Complete Profile</a>
+      </div>
+      {% endif %}
+    </div>
+
+
+  </div>
+</div>
+{% endblock %}
